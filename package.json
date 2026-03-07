@@ -1,0 +1,13 @@
+{
+  "name": "dark-developer-portfolio",
+  "version": "1.0.0",
+  "description": "Premium dark-themed developer portfolio",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
