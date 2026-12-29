@@ -1,0 +1,12 @@
+# Claude
+.claude/
+
+# Dependencies
+node_modules/
+
+# Build files
+dist/
+
+# Package files
+package.json
+package-lock.json
