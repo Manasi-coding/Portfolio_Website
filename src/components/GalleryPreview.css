@@ -1,0 +1,53 @@
+.composition::after, .gallery-preview { pointer-events: none; }
+.ready .composition .gallery-frame {
+  transition: filter .42s ease, opacity .42s ease;
+}
+.composition.previewing .gallery-frame:not(.selected-plane) {
+  opacity: .085 !important;
+  filter: saturate(.35);
+}
+.composition.previewing .gallery-frame.selected-plane {
+  opacity: 1 !important;
+  filter: saturate(1) brightness(1.14);
+}
+.gallery-preview {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity .28s ease;
+}
+.previewing + .gallery-preview { opacity: 1; transition-delay: .12s; }
+.preview-caption {
+  position: relative;
+  width: min(90vw, 880px);
+  text-shadow: 0 1px 8px black, 0 0 20px black;
+  animation: caption-in .4s ease-out;
+}
+.preview-caption::before {
+  content: '';
+  position: absolute;
+  inset: -80% -8%;
+  z-index: -1;
+  background: radial-gradient(ellipse, #000c, transparent 72%);
+}
+.preview-caption h2 {
+  font: 300 clamp(17px, 1.55vw, 30px)/1.45 var(--home-font);
+  letter-spacing: .3em;
+  text-wrap: balance;
+}
+.preview-caption p {
+  margin: 12px auto 0;
+  color: #ddd;
+  font: 400 clamp(10px, .76vw, 14px)/1.7 var(--home-font);
+  letter-spacing: .18em;
+  text-wrap: balance;
+}
+@keyframes caption-in { from { opacity: 0; translate: 0 6px; } }
+@media (prefers-reduced-motion: reduce) {
+  .preview-caption { animation: none; }
+  .ready .composition .gallery-frame, .gallery-preview { transition: none; }
+}
+.composition.previewing { cursor: pointer; }

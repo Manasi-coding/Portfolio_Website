@@ -1,0 +1,203 @@
+.book-dialog {
+  --spread: min(86vw, 1190px, 157dvh);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: rgb(0 0 0 / .87);
+  color: #e8e6e1;
+  text-transform: none;
+  text-align: left;
+  font: 400 15px/1.75 var(--font-body);
+}
+.book-dialog::backdrop { background: transparent; }
+.book-dialog[open] { display: grid; place-items: center; }
+.book-spread {
+  width: var(--spread);
+  height: min(74dvh, 61vw, 740px);
+}
+.book-binding {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 2200px;
+}
+.book-photo, .book-leaf {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+}
+.book-photo {
+  right: 0;
+  background: #101010;
+  overflow: hidden;
+}
+.book-photo img { width: 100%; height: 100%; object-fit: cover; }
+.book-photo::after, .book-paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #000c, #0003 5%, transparent 15%), linear-gradient(#0001,#0003);
+}
+.book-leaf {
+  left: 0;
+  transform-origin: right center;
+  transform-style: preserve-3d;
+}
+.book-cover, .book-paper {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.book-cover {
+  transform: rotateY(180deg) translateZ(1px);
+  background: #111 center / cover;
+  box-shadow: inset 15px 0 30px #0008;
+}
+.book-paper {
+  background: linear-gradient(110deg, #202020, #111 90%);
+}
+.book-paper::after {
+  background: linear-gradient(270deg, #000b, #0002 5%, #ffffff03 10%, transparent 18%);
+}
+.book-copy, .book-copy article { height: 100%; }
+.book-copy article {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #555 transparent;
+  padding: clamp(24px, 4vw, 70px);
+  overflow-wrap: anywhere;
+}
+.book-meta, .book-dialog button, .book-controls, .book-stack h3, .book-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #aaa7a2;
+  font: 400 clamp(10px, .75vw, 12px)/1.55 var(--font-body);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.book-meta, .book-controls { justify-content: space-between; }
+.book-meta {
+  flex-wrap: wrap;
+  border-bottom: 1px solid #ffffff24;
+  padding-bottom: 18px;
+  margin-bottom: clamp(22px, 5dvh, 64px);
+}
+.book-copy h2 {
+  font: 400 clamp(21px, 2.15vw, 38px)/1.24 Georgia, serif;
+  letter-spacing: .055em;
+  text-wrap: balance;
+  text-transform: none;
+  color: #f3f0ea;
+  margin-bottom: 24px;
+}
+.book-copy :is(p, .bio-text, .work-list-desc, .stack-group-items span, .contact-value a) {
+  color: #c4c3c0;
+  font-size: clamp(12px, .93vw, 15px);
+  line-height: 1.8;
+}
+.book-copy .contact-value a { font-size: clamp(14px, 1.05vw, 17px); }
+.book-copy :is(.stack-group-label, .contact-label, .work-list-date) { color: #aaa7a2; }
+.book-copy .work-list-header, .book-copy .contact-item { flex-wrap: wrap; gap: 8px; }
+.book-copy .contact-item { display: flex; flex-direction: column; align-items: start; }
+.book-stack, .book-link { margin-top: 28px; }
+.book-stack h3 { margin-bottom: 6px; }
+.book-link:hover { color: white; }
+.book-dialog button { padding: 12px 0; }
+.book-close { position: absolute; top: 2%; right: 4%; z-index: 2; }
+.book-controls {
+  position: absolute;
+  bottom: 2%;
+  width: var(--spread);
+}
+.book-controls button { min-width: 8em; }
+.book-controls button:last-child { justify-content: end; }
+@media (prefers-reduced-motion: no-preference) {
+  .book-copy article, .book-photo img { animation: book-crossfade .36s ease-out; }
+}
+@keyframes book-crossfade { from { opacity: .2; } }
+@media (max-width: 700px) {
+  .book-dialog { --spread: 90vw; }
+  .book-spread { height: calc(100dvh - 136px); }
+  .book-photo, .book-leaf { width: 100%; }
+  .book-photo { height: 35%; }
+  .book-leaf { top: 35%; height: 65%; }
+  .book-paper::after, .book-cover { display: none; }
+  .book-copy article { padding: 22px; }
+  .book-meta { margin-bottom: 18px; padding-bottom: 12px; }
+  .book-controls, .book-dialog button { gap: 6px; letter-spacing: .12em; }
+}
+@media (max-height: 480px) {
+  .book-close { top: 0; }
+  .book-controls { bottom: 0; }
+  .book-spread { height: calc(100dvh - 100px); }
+}
+.home:has(.book-dialog[open]) :is(.portfolio-bar, .identity, .audio-toggle) {
+  visibility: hidden;
+}
+.book-dialog button:focus-visible {
+  outline: 1px solid #888;
+  outline-offset: 3px;
+}
+
+.bio-text p + p, .book-copy p + p { margin-top: 1em; }
+.book-copy .work-list-date { margin: 6px 0 12px; }
+.book-copy .book-stack { margin-top: 1.25em; }
+.book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+  align-items: center;
+  margin-top: 24px;
+  font-size: 12px;
+  color: #aaa7a2;
+}
+.book-actions .book-link {
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid #786342;
+  color: #e2c28a;
+}
+.book-actions .book-link:hover { color: #fff; border-color: #e2c28a; }
+.book-copy article:has(.book-actions) h2 { font-size: clamp(19px, 1.85vw, 32px); }
+.book-copy article:has(.book-actions) .book-meta { margin-bottom: 20px; }
+.book-copy article:has(.book-actions) { padding-block: clamp(26px, 4.5vh, 52px); }
+
+.book-points {
+  list-style: disc;
+  padding-left: 1.1em;
+  margin-top: 1em;
+  color: #c4c3c0;
+  font-size: clamp(12px, .93vw, 15px);
+  line-height: 1.8;
+}
+.book-points li + li { margin-top: .7em; }
+.book-points li::marker { color: #b99a65; }
+.book-copy strong { color: #f3f0ea; font-weight: 500; }
+
+.book-dialog.text-only-book { --spread: min(90vw, 700px); }
+.text-only-book .book-spread { height: min(580px, calc(100dvh - 144px)); }
+.text-only-book .book-leaf { inset: 0; width: 100%; height: 100%; }
+.text-only-book .book-paper::after { display: none; }
+.text-only-book .book-copy article {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+}
+.text-only-book .book-copy article > * { flex-shrink: 0; }
+
+/* Keep the diagram labels, simulation UI and portrait visible in full. */
+.book-dialog:is([data-entry="vjti-intern"], [data-entry="divroute-fl"], [data-entry="edusign"], [data-entry="svkm-educonnect"], [data-entry="svkm-aic"], [data-entry="cross-lender"], [data-entry="stack"]) .book-photo img { object-fit: contain; }
+.book-dialog:is([data-entry="vjti-intern"], [data-entry="divroute-fl"], [data-entry="edusign"], [data-entry="svkm-educonnect"], [data-entry="svkm-aic"], [data-entry="cross-lender"], [data-entry="stack"]) .book-cover { background-size: contain; background-repeat: no-repeat; }
+.gallery-frame[data-full="/df-vision/arm.jpg"] img,
+.section-row img[src="/df-vision/arm.jpg"] { object-position: center 72%; }
